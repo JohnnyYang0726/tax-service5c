@@ -32,7 +32,7 @@ jobs:
           from pathlib import Path
           p = Path('_site/index.html')
           html = p.read_text(encoding='utf-8')
-          tag = '<script defer src="/visitor-stats.js" data-api="https://tax-visitor-stats.johnny680726.workers.dev/"></script>'
+          tag = '<style>body{padding-bottom:120px}ins.adsbygoogle{max-width:100%!important;overflow:hidden}.muted{color:#3d5468}input::placeholder{color:#4a6076;opacity:1}</style><script defer src="/visitor-stats.js" data-api="https://tax-visitor-stats.johnny680726.workers.dev/"></script>'
           if 'visitor-stats.js' not in html:
               html = html.replace('</body>', tag + '</body>', 1) if '</body>' in html else html + tag
               p.write_text(html, encoding='utf-8')
