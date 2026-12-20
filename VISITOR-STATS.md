@@ -13,3 +13,4 @@
 4. 等約 1 分鐘，重新整理 tax 首頁，卡片應顯示今日／昨日／本月／累計真實數字。
 
 注意：JSON 金鑰不要提交到 GitHub，也不要貼到公開頁面。
+Worker 由 Cloudflare 從本儲存庫 main 分支自動部署（wrangler.toml）。
