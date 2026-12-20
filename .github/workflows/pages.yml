@@ -27,6 +27,16 @@ jobs:
           mkdir -p _site
           unzip -o "browser-download-20261219T125314.785192996Z-1-tax-github-pages.zip" -d _site
           cp "Gemini_Generated_Image_5cc4f0988146fd47.jpeg" "_site/hero-accountant.jpg"
+          cp visitor-stats.js _site/visitor-stats.js
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('_site/index.html')
+          html = p.read_text(encoding='utf-8')
+          tag = '<script defer src="/visitor-stats.js" data-api="https://tax-visitor-stats.johnny680726.workers.dev/"></script>'
+          if 'visitor-stats.js' not in html:
+              html = html.replace('</body>', tag + '</body>', 1) if '</body>' in html else html + tag
+              p.write_text(html, encoding='utf-8')
+          PY
           ls -la _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
