@@ -1,0 +1,12 @@
+name = "tax-visitor-stats"
+main = "worker/visitor-stats.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[vars]
+GA4_PROPERTY_ID = "570983306"
+
+
+
+
+
