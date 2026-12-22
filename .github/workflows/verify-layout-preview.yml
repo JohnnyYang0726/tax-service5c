@@ -1,0 +1,22 @@
+name: Verify layout preview
+on:
+  push:
+    branches: ['feat/unified-layout-preview']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build isolated preview
+        run: bash preview/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: static-preview
+          path: preview/dist/
+          if-no-files-found: error
+          retention-days: 7
