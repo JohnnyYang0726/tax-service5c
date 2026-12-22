@@ -13,7 +13,9 @@ mkdir "$dest"
 # 取出網站檔案，排除 GitHub Pages 的 CNAME 和正式訪客統計串接。
 unzip -q browser-download-20261219T125314.785192996Z-1-tax-github-pages.zip -d "$dest" -x CNAME
 cp Gemini_Generated_Image_5cc4f0988146fd47.jpeg "$dest/hero-accountant.jpg"
-grep -q 'unified-theme' "$dest/index.html"
+grep -q 'class="nb-home"' "$dest/index.html"
+grep -q 'color-scheme:light' "$dest/index.html"
+if grep -q 'unified-theme' "$dest/index.html"; then echo '預覽仍含深色切換' >&2; exit 1; fi
 test -s "$dest/index.html"
 for file in CNAME _worker.js .env .git wrangler.toml wrangler.jsonc; do
   if [[ -e "$dest/$file" ]]; then echo "非預覽檔案 $file" >&2; exit 1; fi
