@@ -23,3 +23,28 @@ const note = section.querySelector('[data-visitor-note]');
 if (note) note.textContent = d && d.updatedAt ? '更新時間：' + new Date(d.updatedAt).toLocaleString('zh-TW') : '目前尚無可顯示的統計資料。';
 }).catch(() => { const note = section.querySelector('[data-visitor-note]'); if (note) note.textContent = '目前尚無可顯示的統計資料。'; });
 })();
+// 南部資訊通單列整合識別（專屬 class，不改全域樣式）
+(() => {
+  if (document.querySelector('.nbIdentity')) return;
+  if (document.body && document.body.textContent.includes('南部資訊通')) return;
+  const h1 = [...document.querySelectorAll('h1')].find((e) => e.textContent.includes('公司稅務與勞健保試算'));
+  if (!h1 || !h1.parentNode) return;
+  const style = document.createElement('style');
+  style.textContent = '.nbIdentity{display:inline-flex;align-items:center;gap:10px;min-width:0}.nbParent{font-size:15px;font-weight:700;letter-spacing:.06em;color:#3d6b8f;text-decoration:none;white-space:nowrap}.nbDivider{width:1px;height:20px;background:#cfdbe6;flex:none}.nbIdentity h1{margin:0}@media(max-width:640px){.nbParent{font-size:13px}.nbIdentity{gap:7px}}';
+  document.head.appendChild(style);
+  let start = h1;
+  const prev = h1.previousElementSibling;
+  if (prev && prev.textContent.trim() === '') start = prev;
+  const wrap = document.createElement('span');
+  wrap.className = 'nbIdentity';
+  start.parentNode.insertBefore(wrap, start);
+  const a = document.createElement('a');
+  a.className = 'nbParent';
+  a.href = 'https://info.service5c.com.tw/brand/';
+  a.textContent = '南部資訊通';
+  const d = document.createElement('span');
+  d.className = 'nbDivider';
+  d.setAttribute('aria-hidden', 'true');
+  wrap.append(a, d, start);
+  if (start !== h1) wrap.append(h1);
+})();
