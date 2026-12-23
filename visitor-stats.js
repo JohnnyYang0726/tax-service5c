@@ -34,7 +34,7 @@ if (note) note.textContent = d && d.updatedAt ? '更新時間：' + new Date(d.u
   document.head.appendChild(style);
   let start = h1;
   const prev = h1.previousElementSibling;
-  if (prev && (prev.tagName === 'svg' || prev.querySelector('svg'))) start = prev;
+  if (prev && prev.textContent.trim() === '') start = prev;
   const wrap = document.createElement('span');
   wrap.className = 'nbIdentity';
   start.parentNode.insertBefore(wrap, start);
